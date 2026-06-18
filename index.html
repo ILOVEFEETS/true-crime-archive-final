@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>True Crime Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=381" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand__dot"></span>
+          <h1>True Crime Archive</h1>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-btn active" data-view="home">Home</button>
+          <button class="nav-btn" data-view="categories">Kategorien</button>
+          <button class="nav-btn" data-view="timeline">Timeline</button>
+          <button class="nav-btn" data-view="favorites">Favoriten</button>
+          <button class="nav-btn" data-view="search">Suche</button>
+        </nav>
+        <div class="topbar__actions">
+          <div class="search-input-wrap">
+            <input id="searchInput" type="search" placeholder="Fall suchen…" />
+          </div>
+          <button id="moreBtn" class="more-btn">Mehr</button>
+        </div>
+      </header>
+
+      <section class="menu-panel" id="menuPanel">
+        <button id="themeToggle">Nachtmodus</button>
+        <button id="editorBtn">Editor</button>
+        <button data-view="about">Impressum</button>
+      </section>
+
+      <main>
+        <section class="view-section active" id="homeView">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow" id="archiveCount">Archiv · 2001 Fälle</p>
+              <h2>Die vollständige True-Crime-Archive in chronologischer Übersicht.</h2>
+            </div>
+            <button class="ghost-btn" data-view="timeline">Zur Timeline</button>
+          </div>
+          <div class="home-filters">
+            <select id="homeCategoryFilter" class="editor-select">
+              <option value="Alle">Alle Kategorien</option>
+            </select>
+            <select id="homeSortFilter" class="editor-select">
+              <option value="newest">Neueste zuerst</option>
+              <option value="oldest">Älteste zuerst</option>
+            </select>
+            <button id="homeReadToggle" class="ghost-btn">Nur Gelesene</button>
+            <button id="homeResetFilters" class="text-btn">Zurücksetzen</button>
+          </div>
+          <div class="section-header">
+            <h3>Neueste Fälle</h3>
+            <button class="text-btn" data-view="categories">Alle ansehen</button>
+          </div>
+          <div class="case-grid" id="latestCases"></div>
+        </section>
+
+        <section class="view-section" id="categoriesView">
+          <div class="section-header">
+            <h3>Kategorien</h3>
+          </div>
+          <div class="category-tiles" id="categoryTiles"></div>
+          <div class="section-header section-header--compact">
+            <h3 id="categoryTitle">Alle Fälle</h3>
+          </div>
+          <div class="case-grid" id="categoryCases"></div>
+        </section>
+
+        <section class="view-section" id="timelineView">
+          <div class="section-header">
+            <h3>Timeline</h3>
+          </div>
+          <div class="timeline-wrap" id="timelineContent"></div>
+        </section>
+
+        <section class="view-section" id="favoritesView">
+          <div class="section-header">
+            <h3>Favoriten</h3>
+          </div>
+          <div class="case-grid" id="favoritesCases"></div>
+        </section>
+
+        <section class="view-section" id="searchView">
+          <div class="section-header">
+            <h3>Suchergebnisse</h3>
+            <span id="searchCount"></span>
+          </div>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+          <div class="case-grid" id="searchResults"></div>
+        </section>
+
+        <section class="view-section" id="aboutView">
+          <div class="about-card" id="aboutCard">
+            <h3>Impressum</h3>
+            <p>True Crime Archive ist ein archiviertes Nachschlagewerk zu bekannten und weniger bekannten Kriminalfällen.</p>
+            <p>Die Inhalte dienen der Dokumentation und Informationsvermittlung.</p>
+            <p>Ich Liebe dich meine Emmi Maus und ich habe das nur für dich gemacht und das war nicht einfach hahaha.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal" id="codeModal">
+      <div class="modal__content modal__content--small">
+        <button class="modal__close" id="closeCodeModal">×</button>
+        <div class="modal__inner">
+          <span class="modal__eyebrow">Geheimer Zugriff</span>
+          <h3>Editor freischalten</h3>
+          <p class="modal__summary">Gib den Code ein, um den Bearbeitungsmodus zu öffnen.</p>
+          <input id="editorCodeInput" class="editor-input" type="password" placeholder="Code eingeben" />
+          <button id="unlockEditorBtn" class="ghost-btn">Freischalten</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="editorModal">
+      <div class="modal__content modal__content--wide">
+        <button class="modal__close" id="closeEditorModal">×</button>
+        <div class="modal__inner">
+          <span class="modal__eyebrow">Editor</span>
+          <h3>Neuen Fall hinzufügen</h3>
+          <div class="editor-tabs">
+            <button type="button" class="editor-tab active" data-editor-tab="case">Fall</button>
+            <button type="button" class="editor-tab" data-editor-tab="settings">Einstellungen</button>
+            <button type="button" class="editor-tab" data-editor-tab="about">Impressum</button>
+          </div>
+          <form id="editorForm" class="editor-form">
+            <div class="editor-panel" data-editor-panel="case">
+              <div class="editor-panel__header">
+                <h4>Fall bearbeiten</h4>
+                <select id="editorCaseSelect" class="editor-select">
+                  <option value="">Fall auswählen…</option>
+                </select>
+              </div>
+              <input name="title" placeholder="Titel" required />
+              <input name="category" placeholder="Kategorie" required />
+              <input name="year" type="number" placeholder="Jahr" required />
+              <input name="location" placeholder="Ort" required />
+              <input name="person" placeholder="Person" required />
+              <input name="summary" placeholder="Kurzfassung" required />
+              <textarea name="story" rows="7" placeholder="Detaillierte Geschichte" required></textarea>
+            </div>
+
+            <div class="editor-panel" data-editor-panel="settings" hidden>
+              <div class="editor-panel__header">
+                <h4>App-Einstellungen</h4>
+              </div>
+              <input id="editorAppTitle" placeholder="App-Titel" />
+              <input id="editorHeroTitle" placeholder="Hero-Überschrift" />
+              <input id="editorHeroButton" placeholder="Hero-Button-Text" />
+              <input id="editorSearchPlaceholder" placeholder="Suchfeld-Placeholder" />
+            </div>
+
+            <div class="editor-panel" data-editor-panel="about" hidden>
+              <div class="editor-panel__header">
+                <h4>Impressum bearbeiten</h4>
+              </div>
+              <textarea id="editorAboutText" rows="8" placeholder="Impressum-Text"></textarea>
+            </div>
+
+            <div class="editor-panel" data-editor-panel="category" hidden>
+              <div class="editor-panel__header">
+                <h4>Kategorien verwalten</h4>
+              </div>
+              <div class="editor-toolbar editor-toolbar--stacked">
+                <input id="editorCategoryInput" placeholder="Neue Kategorie" />
+                <button type="button" id="editorAddCategoryBtn" class="ghost-btn">Kategorie hinzufügen</button>
+              </div>
+            </div>
+
+            <div class="editor-toolbar">
+              <button type="submit" class="ghost-btn">Fall speichern</button>
+              <button type="button" id="editorLoadBtn" class="ghost-btn">Fall laden</button>
+              <button type="button" id="editorDeleteBtn" class="ghost-btn danger-btn">Fall löschen</button>
+              <button type="button" id="editorSaveSettingsBtn" class="ghost-btn">Einstellungen speichern</button>
+              <button type="button" id="editorResetSettingsBtn" class="ghost-btn">Einstellungen zurücksetzen</button>
+              <button type="button" id="editorAddCategoryBtnInline" class="ghost-btn">Kategorie verwalten</button>
+              <button type="button" id="editorExportBtn" class="ghost-btn">JSON exportieren</button>
+              <button type="button" id="editorImportBtn" class="ghost-btn">JSON importieren</button>
+              <button type="button" id="editorResetBtn" class="ghost-btn">Eigene Fälle löschen</button>
+            </div>
+          </form>
+          <input id="editorImportInput" type="file" accept="application/json" hidden />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="caseModal">
+      <div class="modal__content">
+        <button class="modal__close" id="closeModal">×</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="data.js?v=381"></script>
+    <script src="expandedData.js?v=381"></script>
+    <script src="app.js?v=381"></script>
+  </body>
+</html>
